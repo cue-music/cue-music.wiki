@@ -35,6 +35,7 @@ The first article supports creation of a streaming aggregation system by showing
 We want our landing page to be really simple and intuitive for users to go to next step, so there’ are only three buttons on the first page. There is a simple “sign in” form and button is for existing users to login into their personal accounts where they can see all of their saved playlists. There is also a “sign up” button for new users. The “enter as guest” button is for users without an account to create an instant playlist. They can always login to save their playlist.   
 
 ![Landing Page](https://github.com/cue-music/cue-music/blob/master/design/mockups/Cue%20Wireframes-page-006.jpg)
+[[mockups/Cue Wireframes-page-001.jpg]]
 
 **Main Playlist Page**  
 *Header*   
