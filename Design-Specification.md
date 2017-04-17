@@ -1,5 +1,3 @@
-## Design Specification
-
 ### Problem Statement
 
 Streaming services are many people’s primary method of listening to music. Unfortunately none of these services contain all of the music that a user might want to listen to. Additionally, the ability to share playlists across services is not a feature that exists yet.   
