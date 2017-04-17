@@ -1,5 +1,3 @@
-Welcome to the cue-music wiki!
-
 # Cue Music
 
 Team Members: Alex Bieg, Susan Wolfgram, Billy Ding, Sung-Duk Kang, Yi Pang
