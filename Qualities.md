@@ -1,5 +1,3 @@
-# Qualities
-
 1. Correctness
 
   Correctness is our most important quality because our app does not have that many features so the features we do have must work exactly as intended.
