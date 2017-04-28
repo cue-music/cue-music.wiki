@@ -1,27 +1,39 @@
 # Components
 ## Model
+* P_Track JSON Object (How tracks will be represented in our database)
+  * Contains:
+    * Track name
+    * Artist name
+    * Album image url
+    * Source (SoundCloud or Spotify)
+    * Song length
+    * Track_id (from SoundCloud or Spotify)
+    * Song_id (unique id in Firebase)
+* Playlist Object
+  * Contains:
+    * List of P_Track objects
 * Profile JSON Object
   * Contains:
-    * all playlists
-    * avatar
-    * email
+    * All playlists
+    * Avatar (png image)
+    * Email
 * Search Results Object
   * Contains:
-    * Spotify songs
-    * SoundCloud songs
+    * Array of Spotify “track” JSON objects (from the Spotify search API)
+    * Array of SoundCloud “track” JSON objects (from the SoundCloud search API)
 ## Services
 * DataRequester
   * Gets data from Spotify, SoundCloud, and Firebase via their respective APIs
   * Returns the data to the component that asked for it
 * SongAggregator
-  * Takes data from DataRequester
-  * Formats data into a common structure
-  * Adds formatted data to the model
+  * Takes the “search results object” from SoundCloud and Spotify gathered in the DataRequester
+  * Converts each “track” object from the search results and formats them into a “P_Track” object
+  * Adds data to the model
 * ProfileAggregator
   * Takes data from the DataRequester and LoginService
   * Adds data to the model
 * ProfileSaver
-  * When any part of the profile is changed, save changes to Firebase
+  * When any part of the profile is changed (e.g., avatar image, deletion of a playlist, creation of a new playlist) save changes to Firebase
 * SearchService
   * Takes a String input and pass it to the SongAggregator
   * Adds results to the model
@@ -38,18 +50,26 @@
   * email input box
   * password input box
   * log in button
+  * Functions:
+    * Allows users to login into their personal profile page. It will get data from the LoginHandler to verify the login status and account information
 * CreateAccount
   * email input box
   * password input box
   * confirm password input box
   * select avatar (from a list)
   * create account button
+  * Function:
+    * Interact with the SignUpHandler to create a new account into the Firebase
 * Header
   * logo
   * search bar
   * search filters (drop down menu)
   * sign up/log in/log out buttons
   * avatar picture (links to profile page)
+  * Functions:
+    * Contains the search function, interact with the SearchHandler and Search Service. Gets and validates with user input.
+    * Clicking the avatar picture goes to the user profile. Interact with profile service
+    * Logout button logs the user out and returns them to the login page
 * MainPlayer
   * MediaPlayer
     * album art
@@ -69,16 +89,28 @@
     * list of tracks in order they were added
     * current playing track is highlighted in the list
     * **"add to my profile" button**
+  * Functions:
+    * Plays tracks and allows the user to interact with the current playlist by selecting and deleting songs
+    * Interacts with the Playlist object
 * SearchResults
   * shows Spotify results on the left and SoundCloud results on the right
   * each result includes title, artist, album, and album art
   * "add to current playlist" button
-* CreateNewPlaylist
-  * name of playlist input box
+  * Functions:
+    * Show the data from SearchService according to different APIs (Spotify/ SoundCloud)
+    * Allows users to add songs to the current playlist
 * ProfilePage
   * user's avatar
   * user's playlists
   * Header view
+  * "Create New Playlist" button
+    * Functions:
+      * Brings up a pop up screen with an input box for the playlist’s name
+      * Creates a new playlist and saves that data into AddPlaylistHandler
+      * User is brought to a new empty MainPlayer view after playlist is saved
+  * Function:
+    * For user to check all the playlists and log out
+    * Interacts with ProfileService
 ## Back-End Diagram
 * [Lucidchart of back-end components](https://www.lucidchart.com/documents/edit/9967cf1c-8db6-4e4c-a6f4-01dfe7d43018?shared=true&)
 * Diagram Notes:
