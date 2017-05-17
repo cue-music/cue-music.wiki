@@ -15,7 +15,6 @@
 * When user adds a song, it appears on the bottom of the playlist.   
 * The playlist will show and play songs in the order that they were added.   
 * Playlist items (songs) will show the title of the song, the artist of that song, the length of the song, and their order number in the playlist.    
-* When the last song of a playlist is done playing, the player queues up the first song on the playlist.  
 * Users can modify the order of the playlist by clicking up and down arrows which will be hidden in a three dot menu.   
 * Users delete a playlist item by clicking the “delete” option within the three dot menu.  
 * Any changes to playlists (added or deleted songs/playlists) will be saved automatically. There will be no save button.   
