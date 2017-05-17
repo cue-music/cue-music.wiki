@@ -1,7 +1,7 @@
 ### Landing Page ###   
 * When user enters page they are greeted with a login form with email (this is the unique identifier for their account) and password fields.   
-* If the user does not already have an account they can click the “create new account” button.  
-* Clicking on the “create new account” button will change the view on this page to a form for creating a new account.  
+* If the user does not already have an account they can click the “Sign Up” button.  
+* Clicking on the “Sign Up” button will change the view on this page to a form for creating a new account.  
 * Creating a new account will require the user to input a unique user email and password.
 * Signing in or finishing a new account creation will bring the user to their profile page.   
 * During login or signup, users also log in to their Spotify account.   
